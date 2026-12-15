@@ -2,8 +2,73 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="540" d:DesignHeight="380"
         x:Class="minutnik.MainWindow"
-        Title="minutnik">
-    Welcome to Avalonia!
+        Title="Minutnik"
+        Width="540"
+        Height="380"
+        MinWidth="480"
+        MinHeight="340"
+        WindowStartupLocation="CenterScreen">
+    <Grid RowDefinitions="Auto,*,Auto,Auto" Margin="24" RowSpacing="16">
+        <TextBlock Name="PhaseText"
+                   Grid.Row="0"
+                   Text="Praca"
+                   FontSize="22"
+                   FontWeight="SemiBold"
+                   HorizontalAlignment="Center" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,200" ColumnSpacing="20">
+            <Border Grid.Column="0"
+                    CornerRadius="12"
+                    Padding="16"
+                    Background="#1E293B"
+                    VerticalAlignment="Center">
+                <TextBlock Name="TimerText"
+                           Text="25:00"
+                           FontSize="56"
+                           FontWeight="Bold"
+                           Foreground="#F8FAFC"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Border>
+
+            <DockPanel Grid.Column="1" VerticalAlignment="Stretch">
+                <TextBlock Name="CyclesText"
+                           DockPanel.Dock="Top"
+                           Text="Skończone cykle: 0"
+                           FontSize="16"
+                           FontWeight="Medium"
+                           Margin="0,0,0,8" />
+            </DockPanel>
+        </Grid>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="16">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <TextBlock Text="Praca (min):" />
+                <TextBox Name="WorkDurationInput" Text="25" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Spacing="4">
+                <TextBlock Text="Przerwa (min):" />
+                <TextBox Name="BreakDurationInput" Text="5" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="12">
+            <Button Name="StartPauseButton"
+                    Content="Start"
+                    Width="120"
+                    HorizontalContentAlignment="Center"
+                    Click="OnStartPauseClick" />
+            <Button Name="ResetButton"
+                    Content="Reset"
+                    Width="120"
+                    HorizontalContentAlignment="Center"
+                    Click="OnResetClick" />
+        </StackPanel>
+    </Grid>
 </Window>
