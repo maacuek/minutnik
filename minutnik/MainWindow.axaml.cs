@@ -16,6 +16,7 @@ public partial class MainWindow : Window
     private bool _isRunning;
     private bool _isWorkPhase = true;
     private bool _hasPhaseStarted;
+    private readonly bool _isInitialized;
 
     public MainWindow()
     {
@@ -28,6 +29,7 @@ public partial class MainWindow : Window
         _timer.Tick += OnTimerTick;
 
         _remainingSeconds = GetDurationInSeconds(WorkDurationInput.Text, DefaultWorkMinutes);
+        _isInitialized = true;
         UpdateDisplay();
     }
 
@@ -91,6 +93,19 @@ public partial class MainWindow : Window
             }
         }
 
+        UpdateDisplay();
+    }
+
+    private void OnDurationTextChanged(object? sender, TextChangedEventArgs e)
+    {
+        if (!_isInitialized || _isRunning || _hasPhaseStarted)
+        {
+            return;
+        }
+
+        _remainingSeconds = _isWorkPhase
+            ? GetDurationInSeconds(WorkDurationInput.Text, DefaultWorkMinutes)
+            : GetDurationInSeconds(BreakDurationInput.Text, DefaultBreakMinutes);
         UpdateDisplay();
     }
 

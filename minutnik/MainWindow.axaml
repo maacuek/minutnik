@@ -46,12 +46,12 @@
         <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="16">
             <StackPanel Grid.Column="0" Spacing="4">
                 <TextBlock Text="Praca (min):" />
-                <TextBox Name="WorkDurationInput" Text="25" />
+                <TextBox Name="WorkDurationInput" Text="25" TextChanged="OnDurationTextChanged" />
             </StackPanel>
 
             <StackPanel Grid.Column="1" Spacing="4">
                 <TextBlock Text="Przerwa (min):" />
-                <TextBox Name="BreakDurationInput" Text="5" />
+                <TextBox Name="BreakDurationInput" Text="5" TextChanged="OnDurationTextChanged" />
             </StackPanel>
         </Grid>
 
